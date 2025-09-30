@@ -17,7 +17,7 @@ function updateDisplay() {
     let s = seconds < 10 ? "0" + seconds : seconds;
     let ms = milliseconds.toString().padStart(3, "0");
 
-    document.getElementById("display").innerText = ${h}:${m}:${s}:${ms};
+    document.getElementById("display").innerText = `${h}:${m}:${s}:${ms}`;
 }
 
 function stopwatch() {
