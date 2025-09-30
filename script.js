@@ -1,26 +1,26 @@
 let [hours, minutes, seconds, milliseconds] = [0, 0, 0, 0];
 let timer = null;
 let running = false;
-
+let lapCount = 0;
 //Update Display //
 function updateDisplay() {
     let h = hours < 10 ? "0" + hours : hours;
     let m = minutes < 10 ? "0" + minutes : minutes;
     let s = seconds < 10 ? "0" + seconds : seconds;
-    let ms = milliseconds < 100 ? milliseconds.toString().padStart(3, "0") : milliseconds;
+    let ms = milliseconds.toString().padStart(3, "0");
     document.getElementById("display").innerText = `${h}:${m}:${s}:${ms}`;
 }
 
 //Stopwatch functionality which calls every 10 milliseconds//
 function stopwatch() {
     milliseconds += 10;
-    if (milliseconds == 1000) {
+    if (milliseconds >= 1000) {
         milliseconds = 0;
         seconds++;
-        if (seconds == 60) {
+        if (seconds >= 60) {
             seconds = 0;
             minutes++;
-            if (minutes == 60) {
+            if (minutes >= 60) {
                 minutes = 0;
                 hours++;
             }
@@ -55,16 +55,14 @@ function resetTimer() {
     btn.innerText = "Start";
     running = false;
     startTime = 0;
-    elapsedTime = 0;
-    lapCount = 0;
     //Clear laps on reset//
     document.getElementById("status").innerText = "clear";
     document.getElementById("laps").innerHTML = "";
 }
 
 //Lap button functionality//
-let lapCount = 0;
 function lapTime() {
+    if (!running) return;
     lapCount++;
         let lapTime = document.getElementById("laps");
         let li = document.createElement("li");
