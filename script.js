@@ -1,38 +1,34 @@
-let [hours, minutes, seconds, milliseconds] = [0, 0, 0, 0];
+let startTime = 0;
+let elapsedTime = 0;
 let timer = null;
 let running = false;
 let lapCount = 0;
-//Update Display //
+
 function updateDisplay() {
+    let time = elapsedTime;
+
+    let hours = Math.floor(time / (1000 * 60 * 60));
+    let minutes = Math.floor((time / (1000 * 60)) % 60);
+    let seconds = Math.floor((time / 1000) % 60);
+    let milliseconds = Math.floor(time % 1000);
+
     let h = hours < 10 ? "0" + hours : hours;
     let m = minutes < 10 ? "0" + minutes : minutes;
     let s = seconds < 10 ? "0" + seconds : seconds;
     let ms = milliseconds.toString().padStart(3, "0");
-    document.getElementById("display").innerText = `${h}:${m}:${s}:${ms}`;
+
+    document.getElementById("display").innerText = ${h}:${m}:${s}:${ms};
 }
 
-//Stopwatch functionality which calls every 10 milliseconds//
 function stopwatch() {
-    milliseconds += 10;
-    if (milliseconds >= 1000) {
-        milliseconds = 0;
-        seconds++;
-        if (seconds >= 60) {
-            seconds = 0;
-            minutes++;
-            if (minutes >= 60) {
-                minutes = 0;
-                hours++;
-            }
-        }
-}
+    elapsedTime = Date.now() - startTime;
     updateDisplay();
 }
 
-//Start/Stop button functionality//
 function toggleTimer() {
     let btn = document.querySelector(".btn");
     if (!running) {
+        startTime = Date.now() - elapsedTime; // resume from where it stopped
         timer = setInterval(stopwatch, 10);
         btn.innerText = "Stop"; 
         document.getElementById("status").innerText = "running";
@@ -46,32 +42,26 @@ function toggleTimer() {
     }
 }
 
-//Reset button functionality//
 function resetTimer() {
     clearInterval(timer);
-    [hours, minutes, seconds, milliseconds] = [0, 0, 0, 0];
+    elapsedTime = 0;
     updateDisplay();
     let btn = document.querySelector(".btn");
     btn.innerText = "Start";
     running = false;
-    startTime = 0;
-    //Clear laps on reset//
     document.getElementById("status").innerText = "clear";
     document.getElementById("laps").innerHTML = "";
 }
 
-//Lap button functionality//
 function lapTime() {
     if (!running) return;
     lapCount++;
-        let lapTime = document.getElementById("laps");
-        let li = document.createElement("li");
-        li.innerHTML =`<span>Lap ${lapCount}:</span> <span>${document.getElementById("display").innerText}</span>`;
-        lapTime.appendChild(li);
-
+    let lapTimeElem = document.getElementById("laps");
+    let li = document.createElement("li");
+    li.innerHTML = `<span>Lap ${lapCount}:</span> <span>${document.getElementById("display").innerText}</span>`;
+    lapTimeElem.appendChild(li);
 }
 
-//Theme toggle functionality//
 function toggleTheme() {
     document.body.classList.toggle("dark");
     document.body.classList.toggle("light");
