@@ -15,7 +15,7 @@ function updateDisplay() {
     let h = hours < 10 ? "0" + hours : hours;
     let m = minutes < 10 ? "0" + minutes : minutes;
     let s = seconds < 10 ? "0" + seconds : seconds;
-    let ms = milliseconds.toString().padStart(3, "0");
+    let ms = Math.floor(milliseconds / 10).toString().padStart(2, "0"); // ✅ 2-digit ms
 
     document.getElementById("display").innerText = `${h}:${m}:${s}:${ms}`;
 }
@@ -51,6 +51,7 @@ function resetTimer() {
     running = false;
     document.getElementById("status").innerText = "clear";
     document.getElementById("laps").innerHTML = "";
+    lapCount = 0; // reset lap counter
 }
 
 function lapTime() {
@@ -66,3 +67,4 @@ function toggleTheme() {
     document.body.classList.toggle("dark");
     document.body.classList.toggle("light");
 }
+  
